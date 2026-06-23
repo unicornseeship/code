@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ChallengeScreen from 'components/challenges/ChallengeScreen.svelte';
-	import NavBar from 'components/NavBar.svelte';
+	import ChallengeScreen from 'components/domain/challenges/ChallengeScreen.svelte';
+	import NavBar from 'components/layout/NavBar.svelte';
 	import { sortChallengeGroups } from './_logic';
 	import isBrowser from 'utils/isBrowser';
 	import { page } from '$app/state';

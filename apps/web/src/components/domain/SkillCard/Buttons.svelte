@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Button from 'components/Button.svelte';
-	import Translate from 'components/Translate.svelte';
+	import Button from 'components/ui/Button.svelte';
+	import Translate from 'components/ui/Translate.svelte';
 
 	export let practiceHref;
 	export let completed;

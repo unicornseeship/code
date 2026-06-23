@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import NavBar from 'components/NavBar.svelte';
-  import Footer from 'components/Footer.svelte';
+  import NavBar from 'components/layout/NavBar.svelte';
+  import Footer from 'components/layout/Footer.svelte';
 
   let content = '';
 

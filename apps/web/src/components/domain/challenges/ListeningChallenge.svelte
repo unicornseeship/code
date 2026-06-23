@@ -1,40 +1,53 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import hotkeys from 'hotkeys-js';
-	import shuffle from 'lodash.shuffle';
+	import leven from 'leven';
 	import ChallengePanel from './ChallengePanel.svelte';
-	import Phrase from './Phrase.svelte';
+	import Icon from 'components/ui/Icon.svelte';
 	import InputFieldWithVirtualKeyboard from './InputFieldWithVirtualKeyboard/InputFieldWithVirtualKeyboard.svelte';
-	import Column from 'components/Column.svelte';
-	import Columns from 'components/Columns.svelte';
-	import evaluateAnswer from '@librelingo/answer-corrector/src/index';
+	import { playAudio } from '$lib/sounds';
+	import Button from 'components/ui/Button.svelte';
+	import Column from 'components/content/Column.svelte';
+	import Columns from 'components/content/Columns.svelte';
 
 	export let challenge;
 	export let registerResult;
 	export let resolveChallenge;
-	export let languageName;
 	export let languageCode;
 	export let specialCharacters;
 	export let skipChallenge;
 	export let skipAllChallenges;
+	export let skipAllVoice;
 
 	let answer = '';
 	let submitted = false;
 	let correct = null;
 	let spellingSuggestion = '';
-	let picture = shuffle(challenge.pictures)[0];
 
 	$: submitChallenge = () => {
 		if (!answer) return;
 		if (submitted) return;
+		const form = challenge.answer;
+		correct = false;
 
-		const validationResults = evaluateAnswer({
-			validAnswers: challenge.formInTargetLanguage,
-			answer: answer
-		});
-
-		correct = validationResults.correct;
-		spellingSuggestion = validationResults.suggestion;
+		if (
+			leven(
+				answer
+					.toLowerCase()
+					.replace(/^\s+|\s+$/g, '')
+					.replace(/\s+/g, ' '),
+				form.toLowerCase()
+			) <= 1
+		) {
+			correct = true;
+			spellingSuggestion =
+				form
+					.replace(/^\s+|\s+$/g, '')
+					.replace(/\s+/g, ' ')
+					.toLowerCase() === answer.toLowerCase()
+					? ''
+					: `Correct spelling: ${form}`;
+		}
 
 		registerResult(correct);
 		submitted = true;
@@ -46,7 +59,10 @@
 		resolveChallenge();
 	};
 
+	const playChallengeVoice = () => playAudio('voice', challenge.audio);
+
 	onMount(() => {
+		playChallengeVoice();
 		hotkeys.unbind('enter');
 		hotkeys('enter', () => {
 			if (submitted) {
@@ -60,14 +76,15 @@
 
 <form on:submit|preventDefault={submitChallenge}>
 	<div class="section">
-		<p class="is-size-1 is-size-2-tablet is-size-4-mobile has-text-centered">
-			Type
-			<Phrase phrase={challenge.phrase} />
-			in
-			{languageName}!
-		</p>
+		<p class="is-size-1 is-size-2-tablet is-size-4-mobile has-text-centered">Type what you hear</p>
 	</div>
+
 	<Columns>
+		<Column size="1">
+			<Button size="large" style="primary" on:click={playChallengeVoice}>
+				<Icon icon="volume-up" />
+			</Button>
+		</Column>
 		<Column>
 			<InputFieldWithVirtualKeyboard
 				{specialCharacters}
@@ -75,20 +92,6 @@
 				disabled={submitted}
 				bind:value={answer}
 			/>
-		</Column>
-		<Column>
-			<div class="card">
-				<div class="card-image">
-					<figure class="image is-1by1">
-						{#if picture}
-							<img src={`/images/${picture}`} alt="" data-test="short text input illustrations" />
-						{:else}
-							<!-- placeholder when no picture available -->
-							<div style="width:100%;height:100%;background:#f6f6f8"></div>
-						{/if}
-					</figure>
-				</div>
-			</div>
 		</Column>
 	</Columns>
 
@@ -99,6 +102,7 @@
 			submit
 			skipAction={skipChallenge}
 			skipAllAction={skipAllChallenges}
+			{skipAllVoice}
 		/>
 	{/if}
 
@@ -108,6 +112,7 @@
 			buttonText={null}
 			skipAction={skipChallenge}
 			skipAllAction={skipAllChallenges}
+			{skipAllVoice}
 		/>
 	{/if}
 
@@ -115,17 +120,18 @@
 		{#if !correct}
 			<ChallengePanel
 				message="Incorrect solution!"
-				messageDetail={`Correct answer: ${challenge.formInTargetLanguage[0]}`}
+				messageDetail={`Correct answer: ${challenge.answer}`}
 				buttonText="Continue"
 				incorrect
 				buttonAction={finishChallenge}
 			/>
 		{/if}
+
 		{#if correct}
 			{#if !spellingSuggestion}
 				<ChallengePanel
 					message="Correct solution!"
-					messageDetail=""
+					messageDetail={`Meaning: "${challenge.meaning}"`}
 					buttonText="Continue"
 					correct
 					buttonAction={finishChallenge}
@@ -135,7 +141,7 @@
 			{#if spellingSuggestion}
 				<ChallengePanel
 					message="You have a typo!"
-					messageDetail={spellingSuggestion}
+					messageDetail={spellingSuggestion || `Meaning: "${challenge.meaning}"`}
 					buttonText="Continue"
 					typo
 					buttonAction={finishChallenge}
@@ -144,10 +150,3 @@
 		{/if}
 	{/if}
 </form>
-
-<style type="text/scss">
-	.card {
-		max-width: 16em;
-		margin: auto;
-	}
-</style>

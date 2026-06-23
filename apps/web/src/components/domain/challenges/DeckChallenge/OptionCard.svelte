@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Card from 'components/Card.svelte';
-	import Stack from 'components/Stack.svelte';
+	import Card from 'components/ui/Card.svelte';
+	import Stack from 'components/ui/Stack.svelte';
 
 	export let active: boolean;
 	export let inactive: boolean;

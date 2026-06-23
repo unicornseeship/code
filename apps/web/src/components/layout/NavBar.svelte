@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import Logo from 'components/Logo.svelte';
+  import Logo from 'components/ui/Logo.svelte';
   import LinkOrButton from 'components/primitives/LinkOrButton.svelte';
 
   export let hasAuth = false;

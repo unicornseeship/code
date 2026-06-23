@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte"
-  import isBrowser from "../utils/isBrowser"
+  import isBrowser from "utils/isBrowser"
   import Icon from "lluis/Icon.svelte"
-  import Button from "components/Button.svelte"
+  import Button from "components/ui/Button.svelte"
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const pMemoize = require("p-memoize")
 

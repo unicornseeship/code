@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { locale } from 'svelte-i18n';
-	import SkillCard from 'components/SkillCard/SkillCard.svelte';
-	import NavBar from 'components/NavBar.svelte';
+	import SkillCard from 'components/domain/SkillCard/SkillCard.svelte';
+	import NavBar from 'components/layout/NavBar.svelte';
 
-	import Column from 'components/Column.svelte';
-	import Columns from 'components/Columns.svelte';
-	import Content from 'components/Content.svelte';
-	import Footer from 'components/Footer.svelte';
+	import Column from 'components/content/Column.svelte';
+	import Columns from 'components/content/Columns.svelte';
+	import Content from 'components/content/Content.svelte';
+	import Footer from 'components/layout/Footer.svelte';
 	import type { ModulesType } from 'types/ModulesType';
 	import { page } from '$app/state';
 

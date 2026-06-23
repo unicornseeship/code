@@ -1,8 +1,8 @@
 <script lang="typescript">
-	import Stack from './Stack.svelte';
-	import Translate from './Translate.svelte';
-	import Hidden from './Hidden.svelte';
-	import LicenseLogo from './LicenseLogo.svelte';
+	import Stack from 'components/ui/Stack.svelte';
+	import Translate from 'components/ui/Translate.svelte';
+	import Hidden from 'components/ui/Hidden.svelte';
+	import LicenseLogo from 'components/ui/LicenseLogo.svelte';
 </script>
 
 <div class="main-footer">

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Summary from './Summary.svelte';
-	import Title from 'components/Title.svelte';
-	import Progress from 'components/Progress.svelte';
+	import Title from 'components/ui/Title.svelte';
+	import Progress from 'components/ui/Progress.svelte';
 
 	export let title;
 	export let completed;

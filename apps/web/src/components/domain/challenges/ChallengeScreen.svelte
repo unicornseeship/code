@@ -5,8 +5,8 @@
 	import ShortInputChallenge from './ShortInputChallenge.svelte';
 	import ListeningChallenge from './ListeningChallenge.svelte';
 	import ChipsChallenge from './ChipsChallenge/index.svelte';
-	import FanfareScreen from '../FanfareScreen.svelte';
-	import ProgressBar from '../ProgressBar.svelte';
+	import FanfareScreen from 'components/layout/FanfareScreen.svelte';
+	import ProgressBar from 'components/ui/ProgressBar.svelte';
 	import shuffle from 'lodash.shuffle';
 	import { fade, scale } from 'svelte/transition';
 	// TODO: deal with this ignore comment

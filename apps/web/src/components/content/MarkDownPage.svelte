@@ -1,6 +1,6 @@
 <script lang="ts">
-  import NavBar from 'components/NavBar.svelte';
-  import Content from 'components/Content.svelte';
+  import NavBar from 'components/layout/NavBar.svelte';
+  import Content from 'components/content/Content.svelte';
 
   export let readmeHTML: string;
   export let title: string | null;

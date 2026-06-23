@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ClampedText from 'components/ClampedText.svelte';
+	import ClampedText from 'components/ui/ClampedText.svelte';
 
 	export let summary: Array<string>;
 	export let stale: boolean;

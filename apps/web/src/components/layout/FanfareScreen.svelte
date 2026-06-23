@@ -7,10 +7,10 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import Mascot from './Mascot.svelte';
-	import Button from 'components/Button.svelte';
-	import Column from 'components/Column.svelte';
-	import Columns from 'components/Columns.svelte';
-	import Title from 'components/Title.svelte';
+	import Button from 'components/ui/Button.svelte';
+	import Column from 'components/content/Column.svelte';
+	import Columns from 'components/content/Columns.svelte';
+	import Title from 'components/ui/Title.svelte';
 
 	export let courseURL;
 	export let skillId;

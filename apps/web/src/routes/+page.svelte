@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { _ } from 'svelte-i18n';
-	import Button from 'components/Button.svelte';
-	import Hidden from 'components/Hidden.svelte';
-	import Translate from 'components/Translate.svelte';
-	import Stack from 'components/Stack.svelte';
-	import Hero from 'components/Hero/Hero.svelte';
-	import Page from 'components/Page.svelte';
-	import Footer from 'components/Footer.svelte';
-	import Mascot from 'components/Mascot.svelte';
-	import Heading from 'components/Heading.svelte';
+	import Button from 'components/ui/Button.svelte';
+	import Hidden from 'components/ui/Hidden.svelte';
+	import Translate from 'components/ui/Translate.svelte';
+	import Stack from 'components/ui/Stack.svelte';
+	import Hero from 'components/layout/Hero/Hero.svelte';
+	import Page from 'components/content/Page.svelte';
+	import Footer from 'components/layout/Footer.svelte';
+	import Mascot from 'components/layout/Mascot.svelte';
+	import Heading from 'components/ui/Heading.svelte';
 
 	import {page} from '$app/state';
 

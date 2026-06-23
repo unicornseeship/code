@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { createEventDispatcher } from 'svelte';
-	import LinkOrButton from './primitives/LinkOrButton.svelte';
+	import LinkOrButton from '../primitives/LinkOrButton.svelte';
 	import Spinner from './Spinner.svelte';
 	import Stack from './Stack.svelte';
 

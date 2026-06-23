@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Manual test: http://localhost:3000/course/test-1/skill/short-input-test-3?testChallenge=86665e4f61fa
-	import Button from 'components/Button.svelte';
-	import HorizontalScroller from 'components/HorizontalScroller.svelte';
+	import Button from 'components/ui/Button.svelte';
+	import HorizontalScroller from 'components/ui/HorizontalScroller.svelte';
 
 	export let characters: Array<string>;
 	export let handleVirtualKey;

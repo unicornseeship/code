@@ -3,7 +3,7 @@ services:
     build: .
     image: librelingo-tools:latest
     working_dir: /app
-    user: "${UID:-0}:${GID:-0}"
+    user: "${COMPOSE_UID:-1000}:${COMPOSE_GID:-1000}"
     environment:
       - PYTHONPATH=/app/src
     volumes:
@@ -20,6 +20,7 @@ services:
       dockerfile: Dockerfile
     image: librelingo-web:latest
     working_dir: /app/apps/web
+    user: "${COMPOSE_UID:-1000}:${COMPOSE_GID:-1000}"
     volumes:
       - ./:/app
     ports:

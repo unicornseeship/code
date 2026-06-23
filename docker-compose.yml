@@ -8,7 +8,7 @@ services:
       - PYTHONPATH=/app/src
     volumes:
       - ./courses:/data/courses
-      - ./apps/web:/app/apps/web:cached
+      - ./apps/web:/apps/web:cached
       - ./apps/web/src/courses:/data/web-courses
     stdin_open: true
     tty: true
@@ -19,10 +19,10 @@ services:
       context: ./apps/web
       dockerfile: Dockerfile
     image: librelingo-web:latest
-    working_dir: /app/apps/web
+    working_dir: /apps/web
     user: "${COMPOSE_UID:-1000}:${COMPOSE_GID:-1000}"
     volumes:
-      - ./:/app
+      - ./apps/web:/apps/web
     ports:
       - "5173:5173"
     command: ["sh", "-c", "npm run prepareCourses && npm install --prefer-offline --no-audit --no-fund --no-workspaces && npm run dev -- --host 0.0.0.0"]
